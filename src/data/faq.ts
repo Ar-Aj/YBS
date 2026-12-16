@@ -8,11 +8,11 @@ export const faqCategories: FAQCategory[] = [
     items: [
       {
         question: 'What is the core benefit of joining the YBS network?',
-        answer: 'We operate a Membership Platform that provides infrastructure, marketing, business-development services, and legal compliance coordination to independent yacht brokers. The primary advantage is that you and your entity remain completely independent, while we manage all of the back-office operations required to run your business. We do not act as your employer and do not dictate your daily activities, which leaves you with the freedom to manage your clients your way.',
+        answer: 'We operate a Membership Platform that provides infrastructure, marketing, business-development services, and legal compliance coordination to independent yacht brokers and boutique firms. The primary advantage is that you and your entity remain completely independent, while we manage all of the back-office operations required to run your business. We do not act as your employer and do not dictate your daily activities, which leaves you with the freedom to manage your clients your way.',
       },
       {
         question: 'What is the commission structure?',
-        answer: 'Commissions range from 75% - 90%, depending on the membership structure you choose.  Contact us for details on membership.',
+        answer: 'Core members retain 75%, 80%, 85% or 90% of gross commissions, depending on their tier. Enterprise firms retain 90% of gross commissions and can reduce overhead by sharing administrative, marketing and software costs through YBS. Contact us for membership pricing.',
         link: { label: 'Contact YBS', href: '/contact' },
       },
       {
@@ -32,7 +32,7 @@ export const faqCategories: FAQCategory[] = [
       {
         question: 'Are there any eligibility requirements for membership?',
         answer:
-          'Yes, if you’re in the United States you should hold a yacht broker’s license or be licensed under an Employing Broker who is a member. We can introduce you to an Employing Broker if needed. If you are outside the U.S. and in a jurisdiction that requires licensure, you will need to have that license.',
+          'Yes, if you’re in the United States you should hold a yacht broker’s license or be licensed under an Employing Broker who is a member. We can introduce you to an Employing Broker if needed, or help you obtain your own license. If you are outside the U.S. and in a jurisdiction that requires licensure, you will need to have that license.',
       },
       {
         question: 'How long is the term of this agreement?',

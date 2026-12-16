@@ -49,10 +49,10 @@ export const siteJsonLd = {
       name: siteConfig.name,
       url: siteConfig.url,
       description:
-        'Independent broker membership: brand and marketing, CRM and MLS access, business operations and transaction support for yacht brokers.',
+        'Independent broker membership: brand and marketing, CRM and MLS access, business operations and transaction support for independent yacht brokers and boutique firms.',
       provider: { '@id': ORG_ID },
       serviceType: 'Yacht broker membership and business support',
-      audience: { '@type': 'Audience', audienceType: 'Independent yacht brokers' },
+      audience: { '@type': 'Audience', audienceType: 'Independent yacht brokers and boutique brokerage firms' },
     },
   ],
 };

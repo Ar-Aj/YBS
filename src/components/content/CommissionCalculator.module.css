@@ -1,7 +1,7 @@
 .calc {
   color-scheme: light;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   max-width: 1200px;
   margin: 0 auto;
@@ -321,4 +321,66 @@
 .chartSvg .headline { fill: var(--pct); font-size: 15px; font-weight: 700; text-anchor: middle; }
 @media (prefers-reduced-motion: reduce) {
   .grow, .val, .sy, .dot, .endLabel { transition: none; }
+}
+
+.tierChoice { min-height: 44px; display: flex; gap: 12px; align-items: center; margin: 0 0 16px; }
+
+.standard .tierChoice {
+  gap: 4px;
+  background: #fffdf9;
+  padding: 3px;
+  border-radius: 8px;
+}
+.tierChoice button {
+  flex: 1;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  min-height: 44px;
+  background: transparent;
+  color: #604916;
+  font: 600 min(16px, 6cqw) var(--font-sans), sans-serif;
+  cursor: pointer;
+}
+.tierChoice button:hover { background: #f5edda; }
+.tierChoice button[aria-pressed="true"] { background: #c8a45a; color: #14110c; }
+.tierChoice button:focus-visible { outline: 2px solid #0f1d2e; }
+
+
+.chartSvg { max-width: 380px; margin-inline: auto; }
+.outputHead, .metric { flex-wrap: wrap; }
+.expenseLabel { display: block; font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+.expenseRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 12px 20px;
+  align-items: center;
+}
+.expenseRow select {
+  width: 100%;
+  height: 48px;
+  padding-inline: 8px;
+  border: 1px solid #e9e1d1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 15px;
+  color: #26221b;
+  background: white;
+}
+.savingsRate { display: grid; font-size: 14px; color: #755716; }
+.savingsRate input { width: 100%; margin: 0; height: 26px; accent-color: #896723; cursor: pointer; }
+.expenseRow select + .savingsRate { grid-column: 1 / -1; }
+.feature .cardTitle { margin-bottom: 6px; }
+.total {
+  font: 400 min(52px, 11cqw)/1.2 var(--font-serif), Georgia, serif;
+  color: #ebcc89;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+.feature .metric { margin-bottom: 6px; }
+.feature .metric strong { font-weight: 500; color: #ebcc89; }
+.note { font-size: 14px; color: #e2ddcf; line-height: 1.55; margin: 16px 0 0; }
+@container (max-width: 335px) {
+  .expenseRow { grid-template-columns: 1fr; gap: 6px; }
+  .savingsRate { grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
 }

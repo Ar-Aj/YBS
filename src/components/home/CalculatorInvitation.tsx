@@ -20,7 +20,7 @@ export function CalculatorInvitation() {
       <Container>
         <div className={styles.layout}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>The YBS income calculator</p>
+            <p className={styles.eyebrow}>The YBS calculator</p>
             <h2 id="calculator-invitation-title" className={styles.title}>
               Your next chapter<br />
               <em>
@@ -36,15 +36,15 @@ export function CalculatorInvitation() {
               </em>
             </h2>
             <Button href="/the-ybs-difference#calculator" size="lg" className={styles.cta}>
-              Calculate Your Income
+              Calculate Your Income or Savings
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
             </Button>
           </div>
 
-          <Link href="/the-ybs-difference#calculator" className={styles.art} aria-label="Calculate your income with YBS">
+          <Link href="/the-ybs-difference#calculator" className={styles.art} aria-label="Calculate your income or savings with YBS">
             <span className={styles.backdropSymbol} aria-hidden="true">%</span>
             <div className={styles.calculator} aria-hidden="true">
-              <div className={styles.instrumentHeader}><span>YBS</span><span>Income calculator</span></div>
+              <div className={styles.instrumentHeader}><span>YBS</span><span>Calculator</span></div>
               <div className={styles.display}>
                 <span className={styles.question}>What if?</span>
               </div>

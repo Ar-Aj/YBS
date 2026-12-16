@@ -11,7 +11,7 @@
   letter-spacing: 0.02em;
 }
 
-.required { color: var(--text-accent); }
+.required { color: #b42318; }
 .optional { color: var(--text-meta); font-weight: 400; }
 
 .input,
@@ -116,3 +116,28 @@
 .phoneRow { display: grid; grid-template-columns: minmax(100px, 140px) minmax(0, 1fr); gap: 20px; }
 @media (max-width: 380px) { .phoneRow { grid-template-columns: 100px minmax(0, 1fr); gap: 12px; } }
 @media (max-width: 640px) { .phoneRow { grid-template-columns: 1fr; gap: 0; } }
+
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fieldControl { position: relative; }
+.placeholder {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: var(--text-placeholder);
+  pointer-events: none;
+}
+.input:not(:placeholder-shown) + .placeholder { display: none; }

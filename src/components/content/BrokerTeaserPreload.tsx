@@ -6,7 +6,13 @@ let teaser: HTMLVideoElement | undefined;
 export function getBrokerTeaser() {
   if (!teaser) {
     teaser = document.createElement('video');
-    teaser.src = '/videos/Broker%20Teaser%20Version%202.mp4';
+    teaser.src = '/videos/Broker%20Teaser%20Version%202.mp4?v=core-motion';
+    const captions = document.createElement('track');
+    captions.kind = 'captions';
+    captions.label = 'English';
+    captions.srclang = 'en';
+    captions.src = '/videos/broker-teaser.en.vtt';
+    teaser.appendChild(captions);
     teaser.preload = 'auto';
     teaser.playsInline = true;
     teaser.poster = '/videos/broker-teaser-poster.jpg';

@@ -15,7 +15,7 @@ import styles from './page.module.css';
 
 const TITLE = 'About Independent Broker Membership';
 const DESCRIPTION =
-  'Yacht Broker Services gives solopreneurs and small teams the resources and backing of a world-class firm, without the heavy cost of corporate overhead.';
+  'Yacht Broker Services gives independent brokers and established boutique firms the resources and backing of a world-class firm, without the heavy cost of corporate overhead.';
 const PATH = '/about';
 
 export const metadata = buildMetadata({
@@ -38,6 +38,7 @@ function EntryList({ entries }: { entries: ExperienceEntry[] }) {
 }
 
 export default function AboutPage() {
+  const founderVideo = process.env.YBS_FOUNDER_VIDEO_URL;
   return (
     <>
       <JsonLd data={webPageJsonLd(TITLE, DESCRIPTION, PATH)} />
@@ -67,7 +68,7 @@ export default function AboutPage() {
               <div className={styles.origin}>
                 <p className={styles.originLede}>
                   Yacht Broker Services (YBS) is an independent yacht broker membership platform for
-                  solopreneurs and small teams.
+                  independent brokers and established boutique firms.
                 </p>
                 <p>
                   Our purpose is to give independent brokers the clout, resources and backing of a
@@ -80,18 +81,21 @@ export default function AboutPage() {
       </Section>
 
       {/* Full founder profile, consolidated from Leadership */}
-      <Section variant="white" id="kent">
+      <Section variant="white" id="kent" className={styles.founderSection}>
         <Container>
           <Stagger className={styles.foundersGrid}>
             {founders.map((f) => (
               <FounderProfile key={f.name} founder={f} />
             ))}
           </Stagger>
-
+          {founderVideo && (
+            <video className={styles.founderVideo} controls playsInline preload="metadata"
+              src={founderVideo} aria-label="A message from Kent Chamberlain" />
+          )}
         </Container>
       </Section>
 
-      <Section variant="ivory" ariaLabel="Selected leadership experience">
+      <Section variant="ivory" ariaLabel="Selected leadership experience" className={styles.founderSection}>
         <Container>
           <SectionHeader title="Leadership and Ownership" />
           <div className={leadershipStyles.experienceGrid}>

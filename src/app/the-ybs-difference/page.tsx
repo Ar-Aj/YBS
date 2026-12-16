@@ -3,7 +3,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion/Reveal';
 import { ComparisonTable } from '@/components/content/ComparisonTable';
-import { CommissionCalculator } from '@/components/content/CommissionCalculator';
+import { CommissionCalculator, EnterpriseCalculator } from '@/components/content/CommissionCalculator';
 import { CinematicHero } from '@/components/layout/CinematicHero';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -15,7 +15,7 @@ import styles from './page.module.css';
 
 const TITLE = 'YBS Changes Everything';
 const DESCRIPTION =
-  'A side-by-side look at commission split, autonomy, support and overhead for traditional yacht brokerage houses and YBS membership (75% or 90% retention).';
+  'Compare income at four YBS Core commission tiers or estimate how much your boutique brokerage could save on operating expenses with YBS Enterprise.';
 const PATH = '/the-ybs-difference';
 
 export const metadata = buildMetadata({
@@ -59,16 +59,31 @@ export default function DifferencePage() {
         </Container>
       </Section>
 
+      <Section variant="white" className={styles.enterprise}>
+        <Container>
+          <SectionHeader title="Enterprise Solutions for Boutique Firms" />
+          <p className={styles.enterpriseIntro}>Outsource your back office, marketing and closing support while retaining ownership of your brokerage.</p>
+          <dl className={styles.pillars}>
+            <div><dt>Maintain Your Identity</dt><dd>Keep your existing name, logo and public presence.</dd></div>
+            <div><dt>Client Data Ownership</dt><dd>Your firm owns its client lists. They stay private, and you decide what to share with YBS.</dd></div>
+            <div><dt>Independent Operations</dt><dd>Set your own business practices and client agreements. Your team controls how it serves clients.</dd></div>
+          </dl>
+        </Container>
+      </Section>
+
       {/* Compare against your own numbers — the calculator */}
       <Section variant="ivory" id="calculator" className={styles.calculator}>
         <Container>
           <SectionHeader
             title="Enter your numbers, and see the YBS difference"
-            subtitle="Enter your average annual gross sales or recent gross income and your current brokerage split to compare estimated annual income under YBS."
           />
           <Reveal variant="rise" duration="signature">
-            <h3 className={styles.calculatorTitle}>Calculator</h3>
+            <h3 className={styles.calculatorTitle}>YBS Core <span>Designed for independent brokers</span></h3>
             <CommissionCalculator />
+          </Reveal>
+          <Reveal variant="rise" duration="signature">
+            <h3 className={styles.calculatorTitle} id="enterprise">YBS Enterprise <span>Designed for existing firms</span></h3>
+            <EnterpriseCalculator />
           </Reveal>
         </Container>
       </Section>

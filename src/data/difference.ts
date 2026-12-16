@@ -1,3 +1,4 @@
+import { coreRates, enterpriseRate } from './commissionRates';
 import type { ComparisonRow, Tier } from './site';
 
 /**
@@ -9,7 +10,7 @@ export const comparisonRows: ComparisonRow[] = [
   {
     feature: 'Commission Split',
     traditional: '50/50 to 70/30 split',
-    ybs: '90/10 or 75/25 split',
+    ybs: 'Core brokers retain 75%, 80%, 85% or 90%. Enterprise firms retain 90%.',
   },
   {
     feature: 'Autonomy & Brand',
@@ -25,7 +26,7 @@ export const comparisonRows: ComparisonRow[] = [
     feature: 'Monthly Overhead',
     traditional:
       'You effectively pay a high monthly operating expense which is hidden under the commission split',
-    ybs: 'Predictable membership dues provide maximum commissions',
+    ybs: 'Firms can reduce operating costs by outsourcing administration, marketing and closing support.',
   },
 ];
 
@@ -34,20 +35,20 @@ export const comparisonRows: ComparisonRow[] = [
  * Source: Detailed YBS Explainer Video Script, Part I.
  */
 export const tiers: Tier[] = [
-  {
-    name: 'standard',
-    label: 'Standard',
-    retention: 75,
-    split: '75/25',
-    price: '$1,500',
+  ...coreRates.map((retention, index) => ({
+    name: 'core' as const,
+    label: 'Core',
+    retention,
+    split: `${retention}/${100 - retention}`,
+    price: ['$1,500', '$2,000', '$2,500', '$3,000'][index],
     period: 'per month',
-  },
+  })),
   {
-    name: 'elevated',
-    label: 'Elevated',
-    retention: 90,
+    name: 'enterprise',
+    label: 'Enterprise',
+    retention: enterpriseRate,
     split: '90/10',
-    price: '$3,000',
+    price: '$4,000 plus $1,000 per broker',
     period: 'per month',
   },
 ];

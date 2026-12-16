@@ -10,7 +10,7 @@ export const founders: Founder[] = [
     role: 'Founder',
     image: '/kent-chamberlain-v3.png',
     placeholder: false,
-    bio: 'As the founder of Yacht Broker Services, Kent Chamberlain brings decades of leadership to the large-yacht sector. His distinguished career spans yacht sales, chartering, and management, alongside a proven track record of owning and leading prominent brokerage firms, shipyards, as well as creating international yacht shows.',
+    bio: 'As the founder of Yacht Broker Services, Kent Chamberlain brings decades of leadership in the large-yacht sector. His distinguished career spans yacht sales, chartering, and management, alongside a proven track record of owning and leading prominent brokerage firms, as well as creating international yacht shows.',
     // REPLACE: Add LinkedIn URL when supplied and approved.
   },
 ];
@@ -49,11 +49,11 @@ export const ventures: ExperienceEntry[] = [
   {
     organization: 'PartnerShips',
     detail:
-      'Started this fractional yacht sales and management company after selling the International Yacht & Jet Show',
+      'Founded a fractional superyacht sales and management company',
   },
   {
     organization: 'Certified Yachts',
-    detail: 'Started this yacht refurbishment, acquisition and sales business',
+    detail: 'Founded and sold this yacht acquisition and refurbishment business',
   },
 ];
 

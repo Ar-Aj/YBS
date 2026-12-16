@@ -44,3 +44,8 @@
     gap: var(--space-lg);
   }
 }
+
+.founderSection { --section-padding-start: clamp(24px, 3vw, 44px); --section-padding-end: var(--section-padding-start); --section-header-gap: var(--space-lg); }
+.founderSection h2 { font-size: clamp(1.25rem, 2vw, 1.875rem); }
+
+.founderVideo { display: block; width: 100%; max-width: 860px; margin: var(--space-lg) auto 0; background: #101820; }

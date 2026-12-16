@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import Link from 'next/link';
 import { Section, Container } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
@@ -24,14 +26,15 @@ export const metadata = buildMetadata({
   path: PATH,
 });
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const script = await readFile(path.join(process.cwd(), 'public/documents/ybs-explainer-script.txt'), 'utf8');
   return (
     <>
       <JsonLd data={webPageJsonLd(TITLE, DESCRIPTION, PATH)} />
       <Section variant="ivory" className={styles.teaserSection}>
         <Container>
           <h1 className={styles.teaserTitle}>How It Works</h1>
-          <BrokerTeaser />
+          <BrokerTeaser transcript={script.trim().split(/\r?\n\s*\r?\n/)} />
         </Container>
       </Section>
 

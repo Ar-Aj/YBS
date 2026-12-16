@@ -9,9 +9,9 @@ import { webPageJsonLd } from '@/data/structured-data';
 import { siteConfig } from '@/data/site';
 import shared from '../shared.module.css';
 
-const TITLE = 'Request a Confidential Call';
+const TITLE = 'Request Detailed Explainer Video';
 const DESCRIPTION =
-  'Request a confidential call to discuss your practice, your licensing position and the Standard and Elevated membership options at Yacht Broker Services.';
+  'Request the detailed Yacht Broker Services explainer video or call us for a discreet conversation.';
 const PATH = '/contact';
 
 export const metadata = buildMetadata({
@@ -25,8 +25,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={webPageJsonLd(TITLE, DESCRIPTION, PATH)} />
       <CinematicHero
-        label="Get in Touch"
-        title={<>Let&apos;s talk<br />Discretely &amp; confidentially</>}
+        title="Request Detailed Explainer Video or Call Us For A Discreet Conversation."
 
         posterSrc="/hero_contact.jpg"
       />

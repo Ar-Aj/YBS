@@ -10,7 +10,7 @@ import styles from './page.module.css';
 export const metadata = buildMetadata({
   title: 'Yacht Broker Services | Independent Yacht Broker Membership',
   description:
-    'Run your own yacht brokerage with a brand kit, CRM and MLS access, marketing and transaction support. Retain 75% or 90% of gross commissions. Request a confidential call.',
+    'Explore Core membership for independent yacht brokers and Enterprise back-office, marketing and closing support for established boutique firms.',
   path: '/',
   absolute: true,
 });
@@ -49,8 +49,8 @@ export default function HomePage() {
                   years of expertise.
                 </p>
                 <p>
-                  Build your brokerage under your own name, with the independence to decide how you
-                  work with your clients.
+                  Start your own brokerage under your name, or bring the boutique firm you already lead.
+                  Your clients continue to work with you under the brand they know.
                 </p>
               </div>
             </Reveal>
@@ -64,8 +64,8 @@ export default function HomePage() {
                   your clients and sales.
                 </p>
                 <p>
-                  You remain independent. YBS supplies the infrastructure and support behind your
-                  business.
+                  We handle listing administration, marketing and closing coordination while you
+                  decide how to run your business.
                 </p>
               </div>
             </Reveal>

@@ -12,8 +12,7 @@ export function Footer() {
           <div className={styles.brand}>
             <Image src="/Logo.png" alt="Yacht Broker Services logo" width={256} height={144} sizes="128px" className={styles.logo} />
             <p>
-              Empowering elite yacht brokers with the infrastructure, support,
-              and autonomy to build their own independent brokerage brand.
+              Back-office, marketing and transaction support for independent yacht brokers and boutique brokerage firms.
             </p>
           </div>
 

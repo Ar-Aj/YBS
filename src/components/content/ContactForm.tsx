@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
+import { CONTACT_RECIPIENT, sendContactInquiry } from '@/lib/contact-email';
 import { Button } from '@/components/ui/Button';
 import styles from './ContactForm.module.css';
 
@@ -8,7 +9,6 @@ type FormData = {
   name: string;
   email: string;
   phone: string;
-  brokerage: string;
   countryCode: string;
   honeypot: string;
 };
@@ -16,16 +16,18 @@ type FormData = {
 type Errors = Partial<Record<keyof FormData, string>>;
 
 export function ContactForm() {
+  const submitting = useRef(false);
   const [data, setData] = useState<FormData>({
-    name: '', email: '', phone: '', brokerage: '', countryCode: '', honeypot: '',
+    name: '', email: '', phone: '', countryCode: '+1', honeypot: '',
   });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
-  function validate(): boolean {
+  function validate(data: FormData): boolean {
     const errs: Errors = {};
     if (!data.name.trim()) errs.name = 'Full name is required.';
-    if (data.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+    if (!data.email.trim()) errs.email = 'Email address is required.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       errs.email = 'Please enter a valid email address.';
     }
     if (!/^\+[1-9]\d{0,2}$/.test(data.countryCode.trim())) errs.countryCode = 'Enter a country calling code, for example +1.';
@@ -39,20 +41,34 @@ export function ContactForm() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!validate()) return;
+    if (submitting.current) return;
+    // Read the form itself so browser autofill is included even without a React change event.
+    const fields = new window.FormData(e.currentTarget as HTMLFormElement);
+    const submitted: FormData = {
+      name: String(fields.get('name') ?? '').trim(),
+      email: String(fields.get('email') ?? '').trim(),
+      countryCode: String(fields.get('countryCode') ?? '').trim(),
+      phone: String(fields.get('phone') ?? '').trim(),
+      honeypot: String(fields.get('ybs_ref') ?? ''),
+    };
+    setData(submitted);
+    if (!validate(submitted)) return;
 
     // Honeypot check
-    if (data.honeypot) return;
+    if (submitted.honeypot) { setStatus('error'); return; }
 
+    submitting.current = true;
     setStatus('sending');
-
-    // REPLACE: Connect to your form endpoint (Formspree, API route, etc.)
-    await new Promise((r) => setTimeout(r, 1200));
-
-    setStatus('success');
-    setData({ name: '', email: '', phone: '', brokerage: '', countryCode: '', honeypot: '' });
-
-    setTimeout(() => setStatus('idle'), 5000);
+    try {
+      await sendContactInquiry(submitted);
+      setStatus('success');
+      setData({ name: '', email: '', phone: '', countryCode: '+1', honeypot: '' });
+    } catch {
+      // Keep the inquiry intact so the visitor can retry after a failure.
+      setStatus('error');
+    } finally {
+      submitting.current = false;
+    }
   }
 
   function update(field: keyof FormData, value: string) {
@@ -64,105 +80,112 @@ export function ContactForm() {
     return (
       <div className={styles.success} role="alert">
         <div className={styles.successIcon}>✓</div>
-        <h3>Message Sent</h3>
-        <p>Thank you for reaching out. We will be in touch within one business day.</p>
+        <h3>Request Sent</h3>
+        <p>Thank you for requesting the detailed explainer video. We will be in touch within one business day.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={styles.form}>
+    <form onSubmit={handleSubmit} noValidate className={styles.form} aria-busy={status === 'sending'}>
       {/* Honeypot */}
       <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
         <input
           type="text"
-          name="website"
+          name="ybs_ref"
           tabIndex={-1}
-          autoComplete="off"
+          autoComplete="new-password"
+          data-lpignore="true"
+          data-1p-ignore="true"
+          data-form-type="other"
           value={data.honeypot}
           onChange={(e) => update('honeypot', e.target.value)}
         />
       </div>
 
       <div className={styles.group}>
-        <label htmlFor="contact-name" className={styles.label}>
-          Full Name <span className={styles.required}>*</span>
-        </label>
+        <label htmlFor="contact-name" className={styles.srOnly}>Full Name</label>
+          <div className={styles.fieldControl}>
         <input
           id="contact-name"
+          name="name"
           required
           type="text"
           className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
-          placeholder="Your full name"
+          placeholder=" "
           value={data.name}
           onChange={(e) => update('name', e.target.value)}
           autoComplete="name"
           aria-describedby={errors.name ? 'name-error' : undefined}
           aria-invalid={!!errors.name}
         />
+          <span className={styles.placeholder} aria-hidden="true">Full name <span className={styles.required}>*</span></span>
+          </div>
         {errors.name && <p id="name-error" role="alert" className={styles.error}>{errors.name}</p>}
       </div>
 
       <div className={styles.group}>
-        <label htmlFor="contact-email" className={styles.label}>
-          Confidential Email Address <span className={styles.optional}>(optional)</span>
-        </label>
+        <label htmlFor="contact-email" className={styles.srOnly}>Email Address</label>
+          <div className={styles.fieldControl}>
         <input
           id="contact-email"
+          name="email"
+          required
           type="email"
           className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
-          placeholder="your@email.com"
+          placeholder=" "
           value={data.email}
           onChange={(e) => update('email', e.target.value)}
           autoComplete="email"
           aria-describedby={errors.email ? 'email-error' : undefined}
           aria-invalid={!!errors.email}
         />
+          <span className={styles.placeholder} aria-hidden="true">Email address <span className={styles.required}>*</span></span>
+          </div>
         {errors.email && <p id="email-error" role="alert" className={styles.error}>{errors.email}</p>}
       </div>
 
       <div className={styles.phoneRow}>
         <div className={styles.group}>
-          <label htmlFor="contact-country" className={styles.label}>Country Code <span className={styles.required}>*</span></label>
-          <input id="contact-country" type="tel" autoComplete="tel-country-code" required
+          <label htmlFor="contact-country" className={styles.srOnly}>Country Code</label>
+          <div className={styles.fieldControl}>
+          <input id="contact-country" name="countryCode" type="tel" autoComplete="tel-country-code" required
             className={`${styles.input} ${errors.countryCode ? styles.inputError : ''}`}
-            placeholder="+1" value={data.countryCode}
+            placeholder=" " value={data.countryCode}
             onChange={e => update('countryCode', e.target.value.replace(/[^+0-9]/g, ''))}
             onBlur={() => { const digits = data.countryCode.replace(/\D/g, ''); if (digits) update('countryCode', `+${digits}`); }}
             aria-invalid={!!errors.countryCode} aria-describedby={errors.countryCode ? 'country-error' : undefined} />
+          <span className={styles.placeholder} aria-hidden="true">Code (+1) <span className={styles.required}>*</span></span>
+          </div>
           {errors.countryCode && <p id="country-error" role="alert" className={styles.error}>{errors.countryCode}</p>}
         </div>
         <div className={styles.group}>
-          <label htmlFor="contact-phone" className={styles.label}>Phone Number <span className={styles.required}>*</span></label>
-          <input id="contact-phone" type="tel" autoComplete="tel-national" required
+          <label htmlFor="contact-phone" className={styles.srOnly}>Phone Number</label>
+          <div className={styles.fieldControl}>
+          <input id="contact-phone" name="phone" type="tel" autoComplete="tel-national" required
             className={`${styles.input} ${errors.phone ? styles.inputError : ''}`}
-            placeholder={data.countryCode === '+1' ? '954-478-7000' : 'Phone number'} value={data.phone}
+            placeholder=" " value={data.phone}
             onChange={e => update('phone', e.target.value.replace(/[^0-9 ()-]/g, ''))}
             onBlur={() => { if (data.countryCode.trim() === '+1') { const digits = data.phone.replace(/\D/g, ''); if (digits.length === 10) update('phone', `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`); } }}
             aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'phone-error' : undefined} />
+          <span className={styles.placeholder} aria-hidden="true">Phone number <span className={styles.required}>*</span></span>
+          </div>
           {errors.phone && <p id="phone-error" role="alert" className={styles.error}>{errors.phone}</p>}
         </div>
       </div>
-
-      <div className={styles.group}>
-        <label htmlFor="contact-brokerage" className={styles.label}>
-          Current Market Focus <span className={styles.optional}>(optional)</span>
-        </label>
-        <input
-          id="contact-brokerage"
-          type="text"
-          className={styles.input}
-          placeholder="e.g. Southeast Florida, Mediterranean charters"
-          value={data.brokerage}
-          onChange={(e) => update('brokerage', e.target.value)}
-        />
-      </div>
-
 
       {/* Add a Privacy Policy link here once the client supplies the policy page. */}
       <p className={styles.privacy}>
         All inquiries are treated with the utmost confidentiality.
       </p>
+
+      {status === 'error' && (
+        <p className={styles.error} role="alert">
+          We couldn&apos;t send your inquiry. Please try again, email{' '}
+          <a href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a>, or call{' '}
+          <a href="tel:+19543838000">954-383-8000</a>.
+        </p>
+      )}
 
       <Button
         type="submit"
@@ -170,7 +193,7 @@ export function ContactForm() {
         fullWidth
         disabled={status === 'sending'}
       >
-        {status === 'sending' ? 'Sending...' : 'Send Message'}
+        {status === 'sending' ? 'Sending...' : 'Request Detailed Explainer Video'}
       </Button>
     </form>
   );

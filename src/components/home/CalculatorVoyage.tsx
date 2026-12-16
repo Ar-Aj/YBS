@@ -143,9 +143,10 @@ export function CalculatorVoyage() {
     );
   }, []);
 
-  const [selectedTier, setSelectedTier] = useState<'standard' | 'elevated'>(
-    'elevated'
+  const [selectedTier, setSelectedTier] = useState<'core' | 'enterprise'>(
+    'enterprise'
   );
+  const [coreRate, setCoreRate] = useState(75);
   const [salesMillions, setSalesMillions] = useState<number>(25);
   const [currentSplit, setCurrentSplit] = useState<number>(50);
   const [viewPreset, setViewPreset] =
@@ -153,14 +154,14 @@ export function CalculatorVoyage() {
   const [timeHours, setTimeHours] = useState<number>(6.25);
   const [paused, setPaused] = useState<boolean>(false);
 
-  const elevated = selectedTier === 'elevated';
+  const elevated = selectedTier === 'enterprise';
   const active = visible && !paused && !reducedMotion;
 
   // Live calculation using exact calculator logic (5% gross commission rate)
   const grossSales = salesMillions * 1_000_000;
   const calc = calculateIncome('sales', grossSales, 0, 5, currentSplit);
 
-  const standardIncome = (calc.pool * 75) / 100;
+  const standardIncome = (calc.pool * coreRate) / 100;
   const elevatedIncome = (calc.pool * 90) / 100;
   const activeYbsIncome = elevated ? elevatedIncome : standardIncome;
   const annualGain = activeYbsIncome - calc.current;
@@ -265,11 +266,14 @@ export function CalculatorVoyage() {
                   >
                     {tiers.map((t) => (
                       <button
-                        key={t.name}
+                        key={`${t.name}-${t.retention}`}
                         type="button"
                         className={styles.pillBtn}
-                        aria-pressed={selectedTier === t.name}
-                        onClick={() => setSelectedTier(t.name)}
+                        aria-pressed={selectedTier === t.name && (t.name === 'enterprise' || t.retention === coreRate)}
+                        onClick={() => {
+                          if (t.name === 'core') setCoreRate(t.retention);
+                          setSelectedTier(t.name);
+                        }}
                       >
                         <span>{t.label}</span>
                         <strong>{t.retention}%</strong>
@@ -284,7 +288,7 @@ export function CalculatorVoyage() {
             <div className={styles.ctaCard}>
               <div className={styles.ctaSummary}>
                 <span className={styles.ctaSummaryLabel}>
-                  Estimated Annual Gain ({elevated ? 'Elevated' : 'Standard'})
+                  Estimated Annual Gain ({elevated ? 'Enterprise' : 'Core'})
                 </span>
                 <div className={styles.ctaSummaryAmount}>
                   <AnimatedCurrency
@@ -396,24 +400,24 @@ export function CalculatorVoyage() {
             </p>
           </div>
 
-          {/* Column 2: YBS Standard (75%) */}
+          {/* Column 2: YBS Core */}
           <div
-            className={`${styles.telemetryCard} ${selectedTier === 'standard' ? styles.telemetryCardActive : ''
+            className={`${styles.telemetryCard} ${selectedTier === 'core' ? styles.telemetryCardActive : ''
               }`}
-            onClick={() => setSelectedTier('standard')}
+            onClick={() => setSelectedTier('core')}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setSelectedTier('standard');
+                setSelectedTier('core');
               }
             }}
-            aria-pressed={selectedTier === 'standard'}
+            aria-pressed={selectedTier === 'core'}
           >
             <div className={styles.telemetryHeader}>
               <span className={styles.telemetryTagGold}>
-                Standard &middot; 75%
+                Core &middot; {coreRate}%
               </span>
               <span className={styles.telemetryDues}>$1,500/mo</span>
             </div>
@@ -427,7 +431,7 @@ export function CalculatorVoyage() {
             <div className={styles.barTrack} aria-hidden="true">
               <div
                 className={styles.barFillStandard}
-                style={{ width: '75%' }}
+                style={{ width: `${coreRate}%` }}
               />
             </div>
             <p className={styles.telemetryMeta}>
@@ -439,24 +443,24 @@ export function CalculatorVoyage() {
             </p>
           </div>
 
-          {/* Column 3: YBS Elevated (90%) */}
+          {/* Column 3: YBS Enterprise (90%) */}
           <div
-            className={`${styles.telemetryCard} ${selectedTier === 'elevated' ? styles.telemetryCardActive : ''
+            className={`${styles.telemetryCard} ${selectedTier === 'enterprise' ? styles.telemetryCardActive : ''
               }`}
-            onClick={() => setSelectedTier('elevated')}
+            onClick={() => setSelectedTier('enterprise')}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setSelectedTier('elevated');
+                setSelectedTier('enterprise');
               }
             }}
-            aria-pressed={selectedTier === 'elevated'}
+            aria-pressed={selectedTier === 'enterprise'}
           >
             <div className={styles.telemetryHeader}>
               <span className={styles.telemetryTagGold}>
-                Elevated &middot; 90%
+                Enterprise &middot; 90%
               </span>
               <span className={styles.telemetryDues}>$3,000/mo</span>
             </div>
@@ -487,7 +491,7 @@ export function CalculatorVoyage() {
             <div className={styles.telemetryHeader}>
               <span className={styles.telemetryTagGold}>5-Year Difference</span>
               <span className={styles.telemetryDues}>
-                {elevated ? 'Elevated' : 'Standard'}
+                {elevated ? 'Enterprise' : 'Core'}
               </span>
             </div>
             <div className={styles.telemetryAmountGold}>

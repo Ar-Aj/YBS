@@ -9,14 +9,14 @@ export const steps: Step[] = [
   },
   {
     number: '2',
-    title: 'Choose Standard or Elevated',
+    title: 'Choose Core or Enterprise',
     description:
-      'Select the membership option that fits your volume and practice. Both memberships provide the same thorough, detailed services.',
+      'Core brokers choose a commission tier of 75%, 80%, 85% or 90%. With Enterprise, existing firms can reduce overhead by outsourcing back-office work, marketing and closing support.',
   },
   {
     number: '3',
-    title: 'Launch your brokerage',
+    title: 'Set up your support',
     description:
-      'YBS sets up your business infrastructure, marketing and sales programs, and ongoing back-office support, so you can focus entirely on sales.',
+      'YBS helps launch your practice or connects your existing firm to its marketing, transaction and back-office services.',
   },
 ];

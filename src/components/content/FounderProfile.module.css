@@ -4,8 +4,8 @@
 .profile {
   display: grid;
   grid-template-columns: minmax(280px, 40%) minmax(0, 1fr);
-  gap: clamp(var(--space-xl), 6vw, var(--space-4xl));
-  align-items: end;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
 }
 
 .reverse {
@@ -66,7 +66,7 @@
 .name {
   /* Two-word surname-bearing name: sized to sit on two lines at most
      rather than the single-word display scale used for "Kent". */
-  font-size: clamp(1.25rem, 0.8rem + 1.7vw, 2.125rem);
+  font-size: clamp(1.25rem, 1.1rem + 1vw, 1.875rem);
   font-weight: 400;
   color: var(--text-strong);
   margin-bottom: var(--space-sm);
@@ -75,10 +75,10 @@
 }
 
 .bio {
-  font-size: clamp(0.59375rem, 0.8vw, 0.75rem);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
   color: var(--text-body);
   line-height: 1.7;
-  max-width: 44ch;
+  max-width: 57ch;
 }
 
 .linkedIn {
@@ -129,7 +129,7 @@
 @media (max-width: 1024px) {
   .profile {
     grid-template-columns: 300px minmax(0, 1fr);
-    gap: var(--space-2xl);
+    gap: var(--space-lg);
   }
   .reverse {
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -144,7 +144,7 @@
   }
   .imageWrap {
     max-width: 280px;
-    margin: 0 auto var(--space-lg);
+    margin: 0 auto;
   }
   .bio {
     margin-left: auto;
